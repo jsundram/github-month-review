@@ -7,6 +7,14 @@
     "src": "assets/projects/boccherini-haydn-timeline.jpg",
     "alt": "\"Two Lives in Quartets\": Haydn's quartets on the left and Boccherini's on the right, one bar per opus on a shared timeline from 1760 to 1805."
   },
+  "boccherini-quintets": {
+    "src": "assets/projects/boccherini-quintets.jpg",
+    "alt": "\"Boccherini in Four & Five\": his quintets on the left and quartets on the right, one segment per work on a shared timeline from 1760 to 1805, banded Travels, Infante, Prussia and Madrid."
+  },
+  "gcal": {
+    "src": "assets/projects/gcal.jpg",
+    "alt": "The gcal week view on its sample calendar, Nov 30 to Dec 6: each day split into morning, afternoon and evening columns, events coloured by label."
+  },
   "boccherini-opus-48": {
     "src": "assets/projects/boccherini-opus-48.jpg",
     "alt": "The edition's review page for Op. 48 No. 5, Larghetto: each part's manuscript above the engraving, bar line under bar line, under a map of the movement's open CHECKs."

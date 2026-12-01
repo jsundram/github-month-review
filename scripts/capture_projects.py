@@ -61,6 +61,16 @@ PROJECTS: dict[str, dict] = {
         "files": [f"{RAW}/boccherini-haydn-timeline/HEAD/output/timeline.png"],
         "alt": "\"Two Lives in Quartets\": Haydn's quartets on the left and Boccherini's on the right, one bar per opus on a shared timeline from 1760 to 1805.",
     },
+    "boccherini-quintets": {
+        # A second chart in boccherini-haydn-timeline, so it gets its own key.
+        "files": [f"{RAW}/boccherini-haydn-timeline/HEAD/output/boccherini-quartets-quintets-arenas.png"],
+        "crop_top": True,
+        "alt": "\"Boccherini in Four & Five\": his quintets on the left and quartets on the right, one segment per work on a shared timeline from 1760 to 1805, banded Travels, Infante, Prussia and Madrid.",
+    },
+    "gcal": {
+        "url": f"{PAGES}/gcal/",
+        "alt": "The gcal week view on its sample calendar, Nov 30 to Dec 6: each day split into morning, afternoon and evening columns, events coloured by label.",
+    },
     "boccherini-opus-48": {
         # The repo is private and the edition unpublished; the owner chose this screenshot of
         # the review page over an engraved page. Source kept beside the output; see src/.

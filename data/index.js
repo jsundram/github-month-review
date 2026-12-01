@@ -6,6 +6,13 @@ window.REVIEW_INDEX = {
   site: "https://jsundram.github.io/github-month-review/",   // deploy origin; app.js builds per-month og:url from it
   months: [
     {
+      id: "2026-11",
+      label: "November 2026",
+      file: "data/months/2026-11.js",
+      status: "active",
+      blurb: "arg-search made production-ready by four agents in parallel, joined to Discogs, MusicBrainz and Spotify; Op. 48 pushed to the last week, before a Dec 6 concert."
+    },
+    {
       id: "2026-10",
       label: "October 2026",
       file: "data/months/2026-10.js",

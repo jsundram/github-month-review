@@ -97,9 +97,9 @@ def main() -> int:
         return 1
 
     shots = {
-        "october-full": "October 2026 (in progress), full page",
-        "october-mobile": "October on a phone",
-        "september-full": "September 2026, full page",
+        "november-full": "November 2026, full page",
+        "november-mobile": "November on a phone",
+        "october-full": "October 2026, full page",
         "august-full": "August 2026, full page",
         "august-mobile": "August on a phone",
         "july-full": "July 2026, full page",
@@ -147,9 +147,9 @@ def main() -> int:
                     stub_quiet_month(page)
                 return page
 
-            for name, month, viewport in (("october-full", "2026-10", DESKTOP),
-                                          ("october-mobile", "2026-10", MOBILE),
-                                          ("september-full", "2026-09", DESKTOP)):
+            for name, month, viewport in (("november-full", "2026-11", DESKTOP),
+                                          ("november-mobile", "2026-11", MOBILE),
+                                          ("october-full", "2026-10", DESKTOP)):
                 if name in wanted:
                     page = new_page(viewport=viewport)
                     page.goto(f"{base}/#{month}")

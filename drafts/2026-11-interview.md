@@ -643,3 +643,5 @@ Mon Nov 30  █ 7
   new Mac and storage cleanup get their own labels, a Claude folder for the edition counts as
   boccherini-opus-48, and realtime-voice-chat counts as Animating Boccherini. The edition's modelled
   hours went from about 24 to about 25.
+- Week intensities 1, 3, 3, 5, 4, 2 were the draft's guesses. Asked to confirm them, I said I had no
+  way to judge them and that they seemed reasonable, so they stand unchanged.

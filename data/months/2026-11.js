@@ -10,9 +10,9 @@ window.REVIEW_MONTHS["2026-11"] = {
   lede: "I meant to write one album review for the American Record Guide and instead spent the month making arg-search, a search over ARG's review archive since 1993, ready for production. Four agents, each in its own worktree, took the share of reviews that parse clean from 82% to 99.96% in two weeks, and joined the reviews to Discogs, MusicBrainz and Spotify. The Op. 48 edition, which this month was meant for, moved to its last week, ahead of a concert on Dec 6.",
   metrics: [
     {
-      value: "175h",
+      value: "192h",
       label: "hands-on hours, modelled",
-      note: "From AI-session prompts, the 15 minutes after each; not a timesheet. About 49 on arg-search, 24 on the edition, 20 on Animating Boccherini. November's claude.ai chats are not yet counted"
+      note: "From AI-session prompts, the 15 minutes after each; not a timesheet. About 49 on arg-search, 25 on the edition, 20 on Animating Boccherini. ChatGPT and claude.ai chats count too, under Other"
     },
     {
       value: "99.96%",
@@ -26,7 +26,7 @@ window.REVIEW_MONTHS["2026-11"] = {
       note: "Up from 70,273 on Nov 13, from the same metrics. Mostly reviews the parser had merged, hidden or missed"
     },
     {
-      value: "2,076",
+      value: "2,089",
       label: "commits",
       note: "Across 21 repos, two of them private. 1,792 are arg-search's, and 723 of those are merges"
     }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:39:46.099214+00:00",
+  "generated_at": "2026-12-01T22:23:29.295779+00:00",
   "user": "jsundram",
   "month": "2026-11",
   "coverage": {
@@ -13,7 +13,7 @@
       "description": "Full-text search over the American Record Guide review archive (1993-2026)",
       "language": "Python",
       "private": true,
-      "pushed_at": "2026-11-29T05:32:20Z",
+      "pushed_at": "2026-12-01T22:17:51Z",
       "commit_count": 1792,
       "commits": [
         {
@@ -12183,7 +12183,7 @@
       "description": "Back up Claude Code and Codex sessions from every machine: small skeletons, a full compressed archive, and one index across both apps.",
       "language": "Python",
       "private": false,
-      "pushed_at": "2026-11-17T21:54:31Z",
+      "pushed_at": "2026-12-01T22:22:48Z",
       "commit_count": 14,
       "commits": [
         {
@@ -12414,7 +12414,7 @@
       "description": "A month-by-month review of public GitHub work, with a short narrative for each week.",
       "language": "JavaScript",
       "private": false,
-      "pushed_at": "2026-11-03T18:07:23Z",
+      "pushed_at": "2026-12-01T09:56:05Z",
       "commit_count": 8,
       "commits": [
         {
@@ -12520,7 +12520,7 @@
       "description": "A compact, read-only Google Calendar PWA",
       "language": "JavaScript",
       "private": false,
-      "pushed_at": "2026-12-01T09:32:25Z",
+      "pushed_at": "2026-12-01T22:17:55Z",
       "commit_count": 5,
       "commits": [
         {
@@ -12642,7 +12642,7 @@
       "description": "Data pipeline for Boccherini string quartet catalog",
       "language": "LilyPond",
       "private": false,
-      "pushed_at": "2026-11-14T03:29:02Z",
+      "pushed_at": "2026-12-01T22:17:53Z",
       "commit_count": 1,
       "commits": [
         {
@@ -12650,6 +12650,23 @@
           "date": "2026-11-14T03:28:55Z",
           "message": "Carry Spotify links into movements.csv; document current sheet columns",
           "url": "https://github.com/jsundram/boccherini-quartet-data/commit/cd6b61de473438ef8fb9f3bc24a3aca9273d19bd"
+        }
+      ]
+    },
+    {
+      "name": "boccherini-haydn-timeline",
+      "html_url": "https://github.com/jsundram/boccherini-haydn-timeline",
+      "description": "Two Lives in Quartets: Haydn's and Boccherini's string quartets on a shared timeline",
+      "language": "HTML",
+      "private": false,
+      "pushed_at": "2026-12-01T09:47:16Z",
+      "commit_count": 1,
+      "commits": [
+        {
+          "sha": "d110bd481d939be349ee8be29ae398a25193f972",
+          "date": "2026-11-03T04:51:34Z",
+          "message": "Push cloud session transcripts, encrypted, for ai-log",
+          "url": "https://github.com/jsundram/boccherini-haydn-timeline/commit/d110bd481d939be349ee8be29ae398a25193f972"
         }
       ]
     },
@@ -12735,23 +12752,6 @@
           "date": "2026-11-03T04:58:27Z",
           "message": "Push cloud session transcripts, encrypted, for ai-log",
           "url": "https://github.com/jsundram/boccherini-sources/commit/90774f0d4dd93bd65c9afe9a6688695f2be2f43a"
-        }
-      ]
-    },
-    {
-      "name": "boccherini-haydn-timeline",
-      "html_url": "https://github.com/jsundram/boccherini-haydn-timeline",
-      "description": "Two Lives in Quartets: Haydn's and Boccherini's string quartets on a shared timeline",
-      "language": "HTML",
-      "private": false,
-      "pushed_at": "2026-11-03T04:57:05Z",
-      "commit_count": 1,
-      "commits": [
-        {
-          "sha": "d110bd481d939be349ee8be29ae398a25193f972",
-          "date": "2026-11-03T04:51:34Z",
-          "message": "Push cloud session transcripts, encrypted, for ai-log",
-          "url": "https://github.com/jsundram/boccherini-haydn-timeline/commit/d110bd481d939be349ee8be29ae398a25193f972"
         }
       ]
     },

@@ -631,3 +631,15 @@ Mon Nov 30  █ 7
 3. Add the month to `data/index.js` (newest first) with a one-sentence `blurb`.
 4. Open `index.html#2026-11` and read it end to end.
 5. Keep this file. It is the provenance for prose that is otherwise unfalsifiable.
+
+## Corrections (2026-12-01, after the chat imports)
+
+- With November's ChatGPT capture (35 chats) and claude.ai export (3 chats) in ai-log, the modelled
+  hours rose from 175 to 192. The per-project figures did not move; the chats have no folder, so they
+  sit under Other. The metric note no longer says the chats are uncounted.
+- The commit metric said 2,076, the count from the first fetch. The snapshot the page was committed
+  against has 2,089 (Op. 48 141, arg-search 1,792 unchanged), so the metric now says 2,089.
+- Four folders left undecided are now named in `private/projects.json`: the Wagner re-encoding and the
+  new Mac and storage cleanup get their own labels, a Claude folder for the edition counts as
+  boccherini-opus-48, and realtime-voice-chat counts as Animating Boccherini. The edition's modelled
+  hours went from about 24 to about 25.

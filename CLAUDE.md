@@ -200,6 +200,10 @@ own raw text, so adding one is optional but preferred.
 ./update.sh --month 2026-08 --new
 ```
 
+It opens with a banner when the month is over and the claude.ai export predates its end.
+Pass that on to the owner before anything else: the export comes by email, sometimes hours
+later, so asking for it first lets it arrive while the interview runs.
+
 That fetches the snapshot and writes `data/months/2026-08.js` with facts filled in
 and every narrative field set to `TODO`, plus `drafts/2026-08-interview.md` and
 `drafts/2026-08-provenance.json`. The underlying scripts (`fetch_github.py`,

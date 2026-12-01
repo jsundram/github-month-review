@@ -19,6 +19,9 @@ data/buildlog.js and drafts/<month>-sessions.md. Each of those is optional: a fa
 is reported and the rest carries on with what is already on disk. Run from a terminal,
 it may ask questions (an expired Swarm token, a folder not on GitHub); --no-ask stops that.
 
+It starts with a reminder when the month is over and the claude.ai export doesn't cover it
+yet: the export arrives by email, sometimes hours later, so it is the step to start first.
+
 The one rule this script enforces: **it never overwrites narrative.** If a month
 already has a hand-written file, a refresh only re-fetches the snapshot and
 reports what has landed since the narrative was written. Rewriting a month that
@@ -45,7 +48,8 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date
+import webbrowser
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -85,9 +89,47 @@ def load_dotenv() -> None:
         os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
+EXPORT_PAGE = "https://claude.ai/settings/data-privacy-controls"
+
+
+def ai_log_dir() -> Path:
+    return Path(os.environ.get("AI_LOG_DIR") or Path.home() / "Dropbox" / "Code" / "ai-log")
+
+
+def remind_claude_export(month: str, ask: bool) -> None:
+    """Before anything else: a month that is over needs a claude.ai export made after it ended.
+
+    ai-log files each import under logs/claude.ai/exports/<YYYY-MM-DD>, the export's date,
+    as its status.py reads them. The export comes by email, so asking for it is the step to
+    start first; the import itself is ai-log's chats.py, once the email arrives."""
+    first = date.fromisoformat(month + "-01")
+    last = (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+    if date.today() <= last:
+        return                                   # the month isn't over; an export now would be early
+    exports = ai_log_dir() / "logs" / "claude.ai" / "exports"
+    dates = sorted(p.name for p in exports.glob("*")) if exports.is_dir() else []
+    newest = dates[-1] if dates else None
+    if newest and newest > last.isoformat():
+        return
+    rule = "=" * 72
+    print(f"\n{rule}\n  Request the claude.ai export first: the newest is from {newest or 'never'},\n"
+          f"  before {first:%B} ended, so its claude.ai chats are missing from the hours.\n"
+          f"  {EXPORT_PAGE}  (Export data)\n"
+          f"  When the email comes, download its manifest, then in ai-log:\n"
+          f"      python3 chats.py --open ~/Downloads/manifest-<...>.json\n"
+          f"  and rerun this. The rest of this run carries on without it.\n{rule}")
+    if ask:
+        try:
+            answer = input("  Open the export page now? [Y/n] ").strip().lower()
+        except EOFError:
+            answer = "n"
+        if answer in ("", "y", "yes"):
+            webbrowser.open(EXPORT_PAGE)
+
+
 def refresh_sessions(month: str, args: argparse.Namespace) -> None:
     """AI sessions, Swarm, Modal, then the build log. Every step is allowed to fail."""
-    ai_log = Path(os.environ.get("AI_LOG_DIR") or Path.home() / "Dropbox" / "Code" / "ai-log")
+    ai_log = ai_log_dir()
     step("AI sessions")
     if not (ai_log / "index.py").exists():
         print(f"  no ai-log at {ai_log}; set AI_LOG_DIR. Using the build log as it is.")
@@ -219,6 +261,8 @@ def main() -> int:
     stale = False
 
     print(f"Month {month} · user {args.user}")
+    if not args.no_sessions:
+        remind_claude_export(month, ask=not args.no_ask and sys.stdin.isatty())
 
     # ---------------------------------------------------------------- fetch
     if args.no_fetch:

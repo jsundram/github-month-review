@@ -30,8 +30,9 @@ day's projects add up to that day's hands-on total.
 **By tool**, the same union is split again by the app each prompt came from, so a day's
 tools also add up to its total.
 
-**Cost** is API-equivalent: session tokens priced at list rates (scripts/prices.json).
-Modal is the real bill. Neither is what a subscription costs.
+**Cost**: Modal's real bill is the only dollar figure written to data/. Claude and Codex
+tokens are still priced at list rates (scripts/prices.json), but only into the private notes:
+the subscriptions are flat, and the API-equivalent figure overstates them.
 """
 from __future__ import annotations
 
@@ -413,7 +414,7 @@ def main() -> int:
             len({g["title"] for g in gitlab if g["kind"] == "commit" and s["id"] in g["sessions"]})
         row = {"t": local.strftime("%Y-%m-%d %H:%M"), "p": info["label"], "app": s["app"], "via": via,
                "prompts": s.get("prompts") or 0, "min": s.get("handsOnMinutes") or 0,
-               "commits": commits, "usd": round(usd, 2) if usd else None}
+               "commits": commits}
         session_rows.append({**row, "title": s.get("title"), "folder": s.get("project"),
                              "artifacts": [a for a in s.get("artifacts") or [] if a.get("url")]})
         if info["label"] != OTHER:
@@ -476,9 +477,7 @@ def main() -> int:
         noon = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc).timestamp()
         hours = {l: round(s / 3600, 2) for l, s in sorted(by_day.get(iso, {}).items(), key=lambda kv: -kv[1])
                  if s >= 18}
-        cost = {k: round(v, 2) for k, v in cost_days.get(iso, {}).items() if v >= 0.005}
-        if modal_days.get(iso):
-            cost["modal"] = round(modal_days[iso], 2)
+        cost = {"modal": round(modal_days[iso], 2)} if modal_days.get(iso) else {}
         entry = {"d": iso, "tz": clock.offset(noon), "h": hours}
         apps = {a: round(s / 3600, 2) for a, s in sorted(by_day_app.get(iso, {}).items(), key=lambda kv: -kv[1])
                 if s >= 18}
@@ -540,7 +539,7 @@ def main() -> int:
 
     # ------------------------------------------------------- interview notes
     write_notes(args.month, days_out, session_rows, commits_out, projects, decisions,
-                summary["coverage"], unpriced, interactive)
+                summary["coverage"], unpriced, interactive, cost_days)
 
     hours = sum(totals.values())
     print(f"Wrote data/buildlog.js: {len(days_out)} days, {hours:.0f} hands-on hours, "
@@ -553,7 +552,7 @@ def main() -> int:
     return 0
 
 
-def write_notes(month, days, session_rows, commits, projects, decisions, coverage, unpriced, interactive):
+def write_notes(month, days, session_rows, commits, projects, decisions, coverage, unpriced, interactive, api_cost):
     weeks = month_weeks(month)
     in_month = [d for d in days if d["d"].startswith(month)]
     if not in_month:
@@ -638,9 +637,15 @@ def write_notes(month, days, session_rows, commits, projects, decisions, coverag
             c = sum(1 for x in month_commits if x["p"] == label)
             lines.append(f"| {label} | {h:.1f} | {n} | {c} |")
         lines.append("")
-        if cost:
-            lines.append("API-equivalent cost: " + ", ".join(f"{k} ${v:,.0f}" for k, v in cost.most_common())
-                         + " (Modal is the real bill).")
+        if cost.get("modal"):
+            lines += [f"Modal, billed: ${cost['modal']:,.0f}.", ""]
+        if private:
+            # Kept out of the committed copy: the subscriptions are flat, and this overstates them.
+            for d in in_month:
+                cost.update(api_cost.get(d["d"], {}))
+            cost.pop("modal", None)
+            if cost:
+                lines.append("API-equivalent, private: " + ", ".join(f"{k} ${v:,.0f}" for k, v in cost.most_common()))
             if unpriced:
                 lines.append(f"Unpriced across the whole log (model not in scripts/prices.json): "
                              + ", ".join(f"{m} ×{n}" for m, n in unpriced.most_common()))

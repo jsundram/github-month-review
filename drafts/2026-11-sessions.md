@@ -34,8 +34,7 @@ By tool: Claude Code 135.7 · Codex 37.1 · ChatGPT 17.8 · claude.ai 0.9
 | Scores | 0.3 | 1 | 0 |
 | haydn-info-card | 0.1 | 1 | 4 |
 
-API-equivalent cost: claude $4,655, codex $874, modal $65 (Modal is the real bill).
-Unpriced across the whole log (model not in scripts/prices.json): claude-haiku-5-5 ×1816, codex-auto-review ×104, gpt-6.1-terra ×21, gpt-6-luna ×15, gpt-6.2-sol ×13, ? ×10
+Modal, billed: $65.
 
 Commits with no AI session in the same project: `AKM`, `boccherini-haydn-timeline`, `boccherini-sources`, `lilypond`, `lissajous-tuner`, `maestoso-127`, `nh_tax_map`, `pwa-starter`, `somerville-typemap`. By hand, a cloud session not yet fetched, or a folder named differently?
 

@@ -32,11 +32,8 @@
   const KIND = { github: 'Public repo', private: 'Private repo I chose to include', local: 'Not on GitHub',
                  gitlab: 'Public project on GitLab' };
   const COLORS = Charts.projectColors(B.days);
-  const COSTS = [
-    { id: 'claude', name: 'Claude, API-equivalent' },
-    { id: 'codex', name: 'Codex, API-equivalent' },
-    { id: 'modal', name: 'Modal, billed' }
-  ];
+  // Modal is the only bill on the page: subscriptions are flat, and token prices overstate them.
+  const COSTS = [{ id: 'modal', name: 'Modal, billed' }];
   const UTC = { timeZone: 'UTC' };
   const date = iso => new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   const fmtDay = iso => date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...UTC });
@@ -190,8 +187,7 @@
       { value: String(active), label: `of ${days.length} days with sessions` },
       { value: String(commits.length), label: !state.p ? 'commits'
           : project && project.kind === 'gitlab' ? 'commits on GitLab' : 'commits on GitHub',
-        note: state.p ? '' : 'Public and named private repos, and public GitLab projects' },
-      { value: money(sum(cost) - (cost.modal || 0)), label: 'API-equivalent cost', note: 'Claude and Codex tokens at list prices' }
+        note: state.p ? '' : 'Public and named private repos, and public GitLab projects' }
     ];
     if (!state.p && cost.modal) stats.push({ value: money(cost.modal), label: 'Modal, billed' });
     el.stats.style.setProperty('--metric-count', String(stats.length));
@@ -229,7 +225,7 @@
     el.hoursNote.textContent = (state.p
       ? `${state.p} alone. Ticks along the base are ${state.m ? 'days' : 'weeks'} with commits.`
       : `Stacked by project; the ${series.filter(s => s.id !== 'Other').length} with the most time here are named, the rest are Other.`)
-      + ' Hover a bar for its API-equivalent token cost.';
+      + (state.p ? '' : " Hover a bar for its hours by project and Modal's bill.");
     Charts.stacked(el.hours, { columns: hourCols, series, unit: 'h', height: 260, bands,
       label: el.hoursTitle.textContent });
     Charts.legend(el.hoursLegend, state.p ? [] : series, bands.length
@@ -395,20 +391,11 @@
       + (state.p ? '' : ' Point at a project below to see only its days; click it to select it.');
   }
 
-  // Cost per bucket: the day totals for everything, or the project's own sessions.
+  // Modal's bill per bucket. It is not tied to a project, so a project's view has none.
   function costColumns(state, cols) {
     return cols.map(b => {
       const out = {};
-      if (state.p) {
-        const inBucket = b.range
-          ? s => s.t.slice(0, 10) >= b.range[0] && s.t.slice(0, 10) <= b.range[1]
-          : s => b.days.some(d => s.t.startsWith(d.d));
-        sessionsIn(state.m, state.p).filter(inBucket).forEach(s => {
-          if (s.usd) out[s.app === 'codex' ? 'codex' : 'claude'] = (out[s.app === 'codex' ? 'codex' : 'claude'] || 0) + s.usd;
-        });
-      } else {
-        b.days.forEach(d => Object.entries(d.cost || {}).forEach(([k, v]) => { out[k] = (out[k] || 0) + v; }));
-      }
+      if (!state.p) b.days.forEach(d => Object.entries(d.cost || {}).forEach(([k, v]) => { out[k] = (out[k] || 0) + v; }));
       return out;
     });
   }
@@ -458,11 +445,10 @@
       <td>${esc(fmtDay(s.t))} <small>${esc(s.t.slice(11, 16))}</small></td>
       ${state.p ? '' : `<td>${swatch(colorOf(s.p))}<a href="${esc(hashFor({ ...state, p: s.p }))}">${esc(s.p)}</a></td>`}
       <td>${esc(s.app)}${s.via !== 'laptop' ? ` <small>${esc(s.via)}</small>` : ''}</td>
-      <td>${s.prompts}</td><td>${s.min}</td><td>${s.commits || ''}</td>
-      <td>${s.usd ? esc(money(s.usd)) : ''}</td></tr>`).join('');
+      <td>${s.prompts}</td><td>${s.min}</td><td>${s.commits || ''}</td></tr>`).join('');
     el.sessions.innerHTML = `<table class="data-table"><thead><tr><th scope="col">Started</th>${
       state.p ? '' : '<th scope="col">Project</th>'}<th scope="col">App</th><th scope="col">Prompts</th>
-      <th scope="col">Hands-on min</th><th scope="col">Commits</th><th scope="col">API-equiv.</th></tr></thead>
+      <th scope="col">Hands-on min</th><th scope="col">Commits</th></tr></thead>
       <tbody>${rows}</tbody></table>${!all && sessions.length > SESSION_LIMIT
         ? `<button class="text-button show-all" id="sessionsAll" type="button">Show all ${sessions.length} sessions</button>` : ''}`;
     const more = document.getElementById('sessionsAll');

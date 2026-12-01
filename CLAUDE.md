@@ -106,9 +106,11 @@ snapshot.
   written out, and venues are never kept.
   When the check-ins are wrong about a day (stops on the way, not where I was), the owner's
   answer goes in `private/places.json` as `{"YYYY-MM-DD": "City, ST"}` and wins.
-- **Cost** is API-equivalent — tokens at the list prices in `scripts/prices.json` — for
-  Claude and Codex, and the real bill for Modal. Never call it spend. A model missing from
-  the price table is counted, not priced; add it with its source.
+- **Cost**: the page shows only Modal's real bill. Claude, Codex and ChatGPT are flat
+  subscriptions, and pricing their tokens at API rates overstated them, so the owner asked for
+  no dollars there. The API-equivalent figure (tokens at the list prices in `scripts/prices.json`)
+  is still computed, but only into `private/<month>-sessions.md`; never write it to `data/`,
+  a committed draft, or the page.
 - **Colour follows the project.** `projectColors()` in `charts.js` gives each project one
   hue for the whole site, so that no two projects named in the same view share one. A view
   is all months or one month, with its top eight by hours. The charts, the project chips
@@ -290,8 +292,8 @@ These are load-bearing and are stated on the page itself, in the Method section:
 - Travel and personal context is supplied by the owner, never inferred from commits.
   Swarm check-ins are the owner's own record and set local time and away days; confirm
   them in the interview rather than narrating from them.
-- Hours are modelled from AI-session prompts and cost is API-equivalent. Neither is a
-  timesheet or a bill, and the page says so.
+- Hours are modelled from AI-session prompts. They are not a timesheet, and the page says so.
+  The only dollars on the page are Modal's bill.
 - AI-assisted and coauthored commits count as work directed, reviewed, and shipped
   by the owner — not a claim about who typed each line.
 

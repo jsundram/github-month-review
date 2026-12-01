@@ -170,7 +170,7 @@ async function main() {
   check('one hit target per day of August', count(el('hoursChart').innerHTML, /class="hit"/g) === 31);
   check('legend names projects and Other', /legend-item/.test(el('hoursLegend').innerHTML));
   check('hours stats rendered', /hands-on hours/.test(el('hoursStats').innerHTML));
-  check('hours stats carry API-equivalent cost', /API-equivalent cost/.test(el('hoursStats').innerHTML));
+  check('no API-equivalent dollars on the month page', !/API-equivalent/.test(el('hoursStats').innerHTML));
   check('hours by tool shown', el('hoursTools').hidden === false && /Hours by tool: Claude Code <b>/.test(el('hoursTools').innerHTML),
     el('hoursTools').innerHTML);
   check('every week carries an hours line', count(weeks.innerHTML, /class="week-hours"/g) === 6);
@@ -303,14 +303,15 @@ async function main() {
   await logPage('');
   const stats = el('logStats').innerHTML;
   check('title says all projects', el('logTitle').textContent === 'All projects', el('logTitle').textContent);
-  check('stats include hours, commits, and cost', /hands-on hours/.test(stats) && />commits</.test(stats) && /API-equivalent cost/.test(stats));
+  check('stats include hours and commits, and no API-equivalent cost', /hands-on hours/.test(stats) && />commits</.test(stats) && !/API-equivalent/.test(stats));
   check('hours by tool under the stats', el('logTools').hidden === false && /Claude Code <b>/.test(el('logTools').innerHTML));
   check('weekly bars across the range', count(el('logHours').innerHTML, /class="hit"/g) > 15);
   check('a legend for the stack', count(el('logHoursLegend').innerHTML, /legend-item/g) >= 2);
   check('time of day has 48 slots', count(el('logClock').innerHTML, /class="hit"/g) === 48);
   check('calendar has a square per day', count(el('logCalendar').innerHTML, /class="hit cal-hit"/g) === sandbox.window.REVIEW_BUILDLOG.days.length);
   check('calendar offers hours and commits', /data-mode="hours"/.test(el('calendarMode').innerHTML) && /data-mode="commits"/.test(el('calendarMode').innerHTML));
-  check('hours tooltips carry API-equivalent cost', el('logHours')._tips.some(t => t.rows.some(r => /API-equivalent/.test(r.name))));
+  check('hours tooltips carry Modal and no API-equivalent cost', el('logHours')._tips.some(t => t.rows.some(r => /Modal, billed/.test(r.name)))
+    && !el('logHours')._tips.some(t => t.rows.some(r => /API-equivalent/.test(r.name))));
   check('project chips wear their chart colour', /chip tinted" href="#p=[^"]+" style="--c:#[0-9a-f]{6}"/.test(el('projectFilter').innerHTML));
   check('a chip and its legend entry share a colour', (() => {
     const m = el('logHoursLegend').innerHTML.match(/background:(#[0-9a-f]{6})"><\/i>([^<]+)</);

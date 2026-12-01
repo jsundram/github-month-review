@@ -7,6 +7,10 @@ latest check-in at or before it. With no check-in yet, New York time.
 A day is "away" when a check-in that day is more than AWAY_KM from home, and home is
 the median of every check-in's position. Days with no check-ins between two away ones
 stay away. Only the city of an away day is ever published; home is never written out.
+
+private/places.json corrects a day the check-ins get wrong — stops along the way, say:
+{"2026-11-27": "Albany, NY"}, a US place as "City, ST", anywhere else as "City, Country".
+The owner's word wins over the check-ins, and the region follows the same rule as theirs.
 """
 from __future__ import annotations
 
@@ -46,7 +50,8 @@ def place_name(c: dict) -> str:
 
 
 class Clock:
-    def __init__(self, checkins: list[dict]):
+    def __init__(self, checkins: list[dict], overrides: dict[str, str] | None = None):
+        self.overrides = overrides or {}
         rows = {c["t"]: c for c in checkins if c.get("offset") is not None}
         self.checkins = [rows[t] for t in sorted(rows)]
         self.times = [c["t"] for c in self.checkins]
@@ -63,7 +68,9 @@ class Clock:
         rows: list[dict] = []
         for path in sorted((root / "private" / "swarm").glob("*.json")):
             rows += json.loads(path.read_text(encoding="utf-8"))["checkins"]
-        return cls(rows)
+        fixes = root / "private" / "places.json"
+        overrides = json.loads(fixes.read_text(encoding="utf-8")) if fixes.exists() else {}
+        return cls(rows, {k: v for k, v in overrides.items() if not k.startswith("_")})
 
     def region(self, c: dict) -> str:
         """Country abroad, state at home; the city when still in the home state."""
@@ -109,5 +116,9 @@ class Clock:
                 after = self.checkins[i + 1] if i + 1 < len(self.checkins) else None
                 if before and after and self.away(before) and self.away(after):
                     out[iso] = (place_name(before), self.region(before))
+            if iso in self.overrides:
+                city, _, where = self.overrides[iso].rpartition(", ")
+                c = {"city": city, "cc": "US", "state": where} if where in US_STATES else {"city": city, "country": where}
+                out[iso] = (place_name(c), self.region(c))
             day += timedelta(days=1)
         return out

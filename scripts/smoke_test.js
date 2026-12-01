@@ -234,7 +234,8 @@ async function main() {
     id: '2020-02', label: 'February 2020', status: 'active', inProgress: true,
     coverage: { start: '2020-02-01', end: '2020-02-16' },
     lede: 'A synthetic month exercising the quiet-week, uncovered-week, and in-progress paths.',
-    metrics: [],
+    metrics: [{ value: '1', label: 'linked & labelled', url: 'https://example.com/m?a=1&b=2' },
+              { value: '2', label: 'plain' }],
     weeks: [
       { id: 'w1', number: '01', range: 'Feb 3–9', dates: { start: '2020-02-03', end: '2020-02-09' },
         status: 'active', intensity: 2, title: 'Something.', summary: 'One active week.',
@@ -251,6 +252,8 @@ async function main() {
     ],
   };
   await navigate('#2020-02');
+  check('a metric with a url links its label', /metric-label"><a href="https:\/\/example\.com\/m\?a=1&amp;b=2"[^>]*>linked &amp; labelled ↗<\/a>/.test(metrics.innerHTML), metrics.innerHTML);
+  check('a metric without one stays plain', /metric-label">plain<\/span>/.test(metrics.innerHTML));
   check('in-progress month flagged', /month in progress/.test(eyebrow.textContent), eyebrow.textContent);
   check('menu tags the in-progress month', /in progress/.test(menu.innerHTML));
   check('quiet weeks rendered compactly', count(weeks.innerHTML, /week-chapter quiet/g) === 2);
@@ -308,7 +311,8 @@ async function main() {
   check('no session titles leak into the page data', !Object.prototype.hasOwnProperty.call(sandbox.window.REVIEW_BUILDLOG_DETAIL.sessions[0], 'title'));
   check('range chips for every month', count(el('rangeFilter').innerHTML, /class="chip/g) === 1 + new Set(sandbox.window.REVIEW_BUILDLOG.days.map(d => d.d.slice(0, 7))).size);
 
-  const localCommit = sandbox.window.REVIEW_BUILDLOG_DETAIL.commits.find(c => !c.url);
+  // The newest one: the ship log shows only the latest commits, so an old one can fall off it.
+  const localCommit = sandbox.window.REVIEW_BUILDLOG_DETAIL.commits.slice().reverse().find(c => !c.url);
   if (localCommit) {
     await logPage(`#p=${encodeURIComponent(localCommit.p)}`);
     check('a local commit shows without a link', el('shipLog').innerHTML.includes(`<span>${localCommit.msg.replace(/&/g, '&amp;').replace(/</g, '&lt;')}`)

@@ -102,6 +102,8 @@ snapshot.
 - **Away days** are days with a check-in more than 80 km from home (the median check-in).
   Only the city and its region (country abroad, state at home) are published; home is never
   written out, and venues are never kept.
+  When the check-ins are wrong about a day (stops on the way, not where I was), the owner's
+  answer goes in `private/places.json` as `{"YYYY-MM-DD": "City, ST"}` and wins.
 - **Cost** is API-equivalent — tokens at the list prices in `scripts/prices.json` — for
   Claude and Codex, and the real bill for Modal. Never call it spend. A model missing from
   the price table is counted, not priced; add it with its source.
@@ -135,7 +137,7 @@ window.REVIEW_MONTHS["2026-07"] = {
   coverage: { start, end },       // what the snapshot actually covers, ISO dates
   lede: "…",                      // 1–2 sentences, shown in the hero
   quietNote: "…",                 // optional; only used when status is "quiet"
-  metrics: [{ value, label, note }],
+  metrics: [{ value, label, note, url? }],   // url makes the label a link
   weeks: [ … ],
   threads: [ … ]                  // optional; omit and the section hides itself
 };

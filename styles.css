@@ -145,6 +145,7 @@ body.load-error .dek { color: var(--gold); font-family: ui-monospace, SFMono-Reg
 .metric:last-child { border-right: 0; }
 .metric-value { display: block; font-size: clamp(36px, 4.6vw, 58px); letter-spacing: -.055em; font-weight: 760; }
 .metric-label { display: block; margin-top: 8px; max-width: 160px; font-size: 13px; font-weight: 800; line-height: 1.25; }
+.metric-label a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .metric-note { display: block; margin-top: 9px; font-size: 11px; line-height: 1.35; color: var(--muted); }
 
 /* ------------------------------------------------------------- week story */

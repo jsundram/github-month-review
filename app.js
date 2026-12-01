@@ -275,7 +275,9 @@
     el.metricGrid.innerHTML = metrics.map(metric => `
       <div class="metric">
         <strong class="metric-value">${esc(metric.value)}</strong>
-        <span class="metric-label">${esc(metric.label)}</span>
+        <span class="metric-label">${metric.url
+          ? `<a href="${esc(metric.url)}" target="_blank" rel="noreferrer">${esc(metric.label)} ↗</a>`
+          : esc(metric.label)}</span>
         ${metric.note ? `<small class="metric-note">${esc(metric.note)}</small>` : ''}
       </div>`).join('');
   }

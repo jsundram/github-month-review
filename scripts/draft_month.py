@@ -96,7 +96,30 @@ def js(value: Any, indent: int = 0) -> str:
     raise TypeError(f"cannot render {type(value)}")
 
 
-def intensity(commits: int, busiest: int) -> int:
+# Modelled hands-on hours per day at which a week reaches each intensity. Fixed, not scaled
+# to the month's busiest week, so a 4 means the same in every month.
+INTENSITY_BANDS = [(7, 5), (5, 4), (3, 3), (1, 2)]
+BUILDLOG = Path(__file__).resolve().parent.parent / "data" / "buildlog.js"
+
+
+def load_day_hours(first: date, last: date) -> dict[date, float] | None:
+    """Modelled hours per local day from data/buildlog.js, or None if it does not cover the month."""
+    if not BUILDLOG.exists():
+        return None
+    text = BUILDLOG.read_text(encoding="utf-8")
+    log = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    span = log.get("range", {})
+    if not span or span["start"] > first.isoformat() or span["end"] < last.isoformat():
+        return None
+    return {date.fromisoformat(d["d"]): sum(d.get("h", {}).values()) for d in log.get("days", [])}
+
+
+def intensity_from_hours(per_day: float) -> int:
+    return next((level for floor, level in INTENSITY_BANDS if per_day >= floor), 1)
+
+
+def intensity_from_commits(commits: int, busiest: int) -> int:
+    """The fallback when there is no build log: a poor proxy, scaled to the month's busiest week."""
     if not commits:
         return 0
     if busiest <= 1:
@@ -109,6 +132,8 @@ def build(snapshot: dict, month: str) -> tuple[dict, list[dict], list[dict]]:
     coverage = snapshot.get("coverage", {})
     cov_start = date.fromisoformat(coverage.get("start", first.isoformat()))
     cov_end = date.fromisoformat(coverage.get("end", last.isoformat()))
+
+    day_hours = load_day_hours(first, last)
 
     # Bucket every commit by the day it was authored.
     by_day: dict[date, list[dict]] = defaultdict(list)
@@ -126,7 +151,9 @@ def build(snapshot: dict, month: str) -> tuple[dict, list[dict], list[dict]]:
             commits.extend(by_day.get(day, []))
             day += timedelta(days=1)
         commits.sort(key=lambda c: c["date"])
-        buckets.append({"start": start, "end": end, "commits": commits})
+        hours = None if day_hours is None else sum(
+            day_hours.get(start + timedelta(days=i), 0.0) for i in range((end - start).days + 1))
+        buckets.append({"start": start, "end": end, "commits": commits, "hours": hours})
 
     busiest = max((len(b["commits"]) for b in buckets), default=0)
     weeks: list[dict] = []
@@ -160,7 +187,8 @@ def build(snapshot: dict, month: str) -> tuple[dict, list[dict], list[dict]]:
 
         week.update({
             "status": "active",
-            "intensity": intensity(len(commits), busiest),
+            "intensity": (intensity_from_commits(len(commits), busiest) if bucket["hours"] is None
+                          else intensity_from_hours(bucket["hours"] / ((end - start).days + 1))),
             "title": f"{TODO}: a plain title, ideally under six words.",
             "summary": f"{TODO}: what the week's work was, in two to four sentences. "
                        f"Repos touched: {', '.join(name for name, _ in ranked)}. "
@@ -364,8 +392,14 @@ def render_interview(month: str, data: dict, weeks: list[dict], buckets: list[di
 
         if week["status"] == "active":
             commits = bucket["commits"]
+            if bucket["hours"] is None:
+                basis = "guessed from commit counts alone, since the build log does not cover this month"
+            else:
+                days = (bucket["end"] - bucket["start"]).days + 1
+                basis = (f"set from {bucket['hours']:.1f} modelled hours over {days} "
+                         f"day{'s' if days != 1 else ''} ({bucket['hours'] / days:.1f} a day)")
             lines.append(f"{len(commits)} commit{'s' if len(commits) != 1 else ''} · "
-                         f"intensity guessed at {week['intensity']}/5")
+                         f"intensity {week['intensity']}/5, {basis}")
             lines.append("")
             lines += day_strip(commits, bucket["start"], bucket["end"], month_peak)
             lines.append("")
@@ -376,8 +410,8 @@ def render_interview(month: str, data: dict, weeks: list[dict], buckets: list[di
                 "- Reading those commits back: what were you actually trying to do?",
                 "- Which of them mattered, and which are noise dressed up as progress?",
                 "- Anything here that took far longer than the commit count suggests, or far less?",
-                f"- Intensity is guessed at {week['intensity']}/5 from commit counts alone. "
-                "What did the week actually feel like?",
+                f"- Intensity is {week['intensity']}/5, {basis}. "
+                "Does that match what the week felt like?",
                 "",
             ]
         elif week["status"] == "nodata":

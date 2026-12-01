@@ -40,7 +40,7 @@ window.REVIEW_MONTHS["2026-10"] = {
         end: "2026-10-04"
       },
       status: "active",
-      intensity: 4,
+      intensity: 5,
       title: "No. 1 by hand, and a labeler.",
       summary: "The edition began bar by bar: No. 1's first movement was encoded by hand from the Berlin manuscript (D-B KHM 602), with a proof page that sets each manuscript bar above its engraved bar, rebuilt on every save, and a make watch that chimes when a build finishes. No. 2 was started on Oct 2. Alongside it manuscript-labeler went from a spec to a working editor in two days: a web app for marking every staff and bar line on a manuscript page, with detection tuned against the pages already reviewed, so the manuscript can be cut into bars and the bar counts checked against the LilyPond skeleton. Unrelated to the edition, boccherini-sources landed as one commit — a census of Boccherini quartet sources with its tooling and an index — and quartet-log's sitting view began saying when each piece was last played.",
       themes: [

@@ -35,7 +35,7 @@ window.REVIEW_MONTHS["2026-09"] = {
         end: "2026-09-06"
       },
       status: "active",
-      intensity: 4,
+      intensity: 3,
       title: "A tuner, and the fisheye chart remade.",
       summary: "lissajous-tuner started on Sep 3 from pwa-starter: a tuner for violin, viola, and cello that shows tuning error as the rotation of a Lissajous figure rather than a needle, with an audio worklet, a headless test harness, and versions lt-v4 through lt-v13 deployed over two days. On Sep 4 real violin recordings closed two open DSP questions and exposed an octave-detection hole. The same day quartet-composers began, after a friend asked to see the 2014 fisheye chart: the original warped both axes under the cursor, and the remake has three views — a scatter, a swarm, and a circular lens over axes that do not move — over a re-scrape of 884 composers with real dates and twelve-month median Wikipedia page views. quartet-chooser's share card was redesigned on Sep 1, and maestoso-127 got share cards of its own.",
       note: "Musical guests stayed through the first half of the month, and those were the month's two busiest weeks of commits. The socializing was overstimulating; focused work was the retreat from it.",
@@ -126,7 +126,7 @@ window.REVIEW_MONTHS["2026-09"] = {
         end: "2026-09-13"
       },
       status: "active",
-      intensity: 5,
+      intensity: 4,
       title: "quartet-composers, review after review.",
       summary: "88 commits on quartet-composers. What was added: a readership sparkline drawn from the whole page-view history, a curated set under the Women filter, page views counted under the title each article actually had at the time, the chart tools redrawn as glyphs in the axis-title band, and IMSLP's string-quartet listings joined to the composer roster. Most of the rest is review: the page-view fix went through six rounds on Sep 8 and the IMSLP crawl through seven on Sep 12–13, and the browser test suite went into CI, came back out, and went back in. quartet-log fixed its catalog picker on a phone and began recording a part change as a column swap. lissajous-tuner's last commit of the month, on Sep 10, added an editable reference A.",
       note: "The coding model kept writing long prose into comments and docs that later went stale, and each review pass found more of it to fix. That was the frustrating part of the month.",
@@ -210,7 +210,7 @@ window.REVIEW_MONTHS["2026-09"] = {
         end: "2026-09-20"
       },
       status: "active",
-      intensity: 2,
+      intensity: 3,
       title: "Cutting the prose back.",
       summary: "A light week; the empty days went to playing Boccherini and other music. quartet-composers put IMSLP on the page beside Wikipedia, then spent most of its commits removing words: comments and docs that no test could fail, an audit of numbers that reach prose, a prose ratio measured in one place and checked on every diff, and a pre-commit hook that is no longer opt-in. The swarm view was recoloured by quartet count. quartet-log trimmed its CLAUDE.md to what the code does not already say, and its log form now takes what each person played and places them.",
       themes: [
@@ -363,7 +363,7 @@ window.REVIEW_MONTHS["2026-09"] = {
         end: "2026-09-30"
       },
       status: "active",
-      intensity: 1,
+      intensity: 5,
       title: "Opus 48 begins.",
       summary: "On Sep 30 boccherini-opus-48 started in a private repo: a new edition of Boccherini's six Quartettini, Op. 48 (1794), which have never been published, engraved in LilyPond from the manuscripts. The first commits set up the first quartet's files on the layout of Philhar's encodings of the earlier Boccherini quartets, renamed into English, with the manuscript covers and a setup guide for collaborators. Otherwise one commit gave the mbta-glx board its own origin, and one was a new warp envelope for somerville-typemap.",
       note: "The repo stays private until the edition is finished, so its links open only for collaborators.",

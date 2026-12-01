@@ -473,3 +473,8 @@ Sep 17, "Trim CLAUDE.md to what the code doesn't already say" (#15).
 3. Add the month to `data/index.js` (newest first) with a one-sentence `blurb`.
 4. Open `index.html#2026-09` and read it end to end.
 5. Keep this file. It is the provenance for prose that is otherwise unfalsifiable.
+
+## Corrections (2026-12-01): intensity from modelled hours
+
+- The week intensities were guesses from commit counts (4, 5, 2, 5, 1). In December I asked for them to come
+  from modelled hours per day instead (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5), so they are now 3, 4, 3, 5, 5.

@@ -389,3 +389,8 @@ from commits, and was wrong in ways worth recording:
 - haydn-lowdn was dated to the same week. Its initial commit is Jun 12.
 - The month was described as starting on Jun 13 because that was where the old fetch window
   opened, not because anything happened then.
+
+## Corrections (2026-12-01): intensity from modelled hours
+
+- The week intensities were guesses from commit counts (3, 3, 2, 4, 5). In December I asked for them to come
+  from modelled hours per day instead (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5), so they are now 2, 2, 1, 3, 5.

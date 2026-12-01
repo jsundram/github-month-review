@@ -463,3 +463,8 @@ Nest's analyzer (an3). That work looks very possible.
   quartet-chooser Phases 2–3 paused, gallery-deck behind on the offline fix) were not
   picked up by the owner; only the spotify-tile analysis idea was added. The candidates
   stay here, not on the page.
+
+## Corrections (2026-12-01): intensity from modelled hours
+
+- The week intensities were guesses from commit counts (3, 5, 4, 5, 1). In December I asked for them to come
+  from modelled hours per day instead (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5), so they are now 3, 3, 3, 4, 1.

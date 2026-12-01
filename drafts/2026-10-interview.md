@@ -538,3 +538,8 @@ GitHub default-branch commits — this session's branch
 3. Add the month to `data/index.js` (newest first) with a one-sentence `blurb`.
 4. Open `index.html#2026-10` and read it end to end.
 5. Keep this file. It is the provenance for prose that is otherwise unfalsifiable.
+
+## Corrections (2026-12-01): intensity from modelled hours
+
+- The week intensities were guesses from commit counts (4, 5, 5, 4, 5). In December I asked for them to come
+  from modelled hours per day instead (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5), so they are now 5, 5, 5, 4, 5.

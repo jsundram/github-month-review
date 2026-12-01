@@ -41,7 +41,7 @@ window.REVIEW_MONTHS["2026-11"] = {
         end: "2026-11-01"
       },
       status: "active",
-      intensity: 1,
+      intensity: 4,
       title: "Quartet Composers rereads its list.",
       summary: "One day. Quartet Composers refreshed its readership numbers through October and began re-reading its list of composers every month, holding any newcomer until I say yes; Zitterbart was held for a decision and Dora Bright's birth year corrected. ai-log learned to open a claude.ai export's links and keep its scheduled cloud tasks.",
       note: "The rest of this week, Oct 26–31, is in October.",
@@ -95,7 +95,7 @@ window.REVIEW_MONTHS["2026-11"] = {
         end: "2026-11-08"
       },
       status: "active",
-      intensity: 3,
+      intensity: 4,
       title: "Open models tried as the reader.",
       summary: "Claude reads these manuscripts well enough to drive the edition's /encode flow, but its reasoning is encrypted, so when it works I can't see why. On Nov 3–5 manuscript-labeler tried to find out with open vision models — Gemma 4 and Muse Glimmer, served on Modal through vLLM — given the same job. None read a bar exactly, and the report ends with when to try one again. The week's lasting result was a better MuSViT reader instead: D6, trained with the edition's newly encoded movements and given each staff's key and clef, which became Op. 48's reader on Nov 6. Quartet Composers gained an IMSLP filter and a queue behind its monthly list review.",
       note: "Most of the one-commit repos in this week's count are a hook added on Nov 3 that pushes each cloud session's transcript, encrypted, for ai-log — not work on those projects.",
@@ -177,7 +177,7 @@ window.REVIEW_MONTHS["2026-11"] = {
         end: "2026-11-15"
       },
       status: "active",
-      intensity: 3,
+      intensity: 4,
       title: "A new Mac, then arg-search.",
       summary: "Nov 9–12 has no commits. A new Mac Studio arrived, and those days went to setting it up and to cleaning drives and external storage; much of the Wagner on Plex needed re-encoding. Alongside it, in the Boccherini knowledge base, Gérard's catalogue became JSON, and from it came a chart of Boccherini's quintets against his quartets, one segment per work, banded by the periods of his career. On Nov 13 arg-search started its push: a main agent and three more in their own worktrees — llm for extracting reviews with a model, parse for the text parser, site for the web app — with work tracked in GitHub issues by stream, extraction paced on the Max plan's quota by a launchd queue, and a /coverage dashboard whose metrics gate every change against a baseline. Quartet Chooser added Dvořák, Schubert and Grieg quartets as extras, and a weekly search for every Spotify recording of the Boccherini quartets.",
       note: "The chart was made on Nov 10–13 and committed on Dec 1.",
@@ -329,7 +329,7 @@ window.REVIEW_MONTHS["2026-11"] = {
         end: "2026-11-29"
       },
       status: "active",
-      intensity: 4,
+      intensity: 3,
       title: "Op. 48 again, toward Dec 6.",
       summary: "The edition came back a week later than I meant it to, with the concert on Dec 6; Op. 48 had 100 commits, nearly all on Nov 23 and 25. The Oct 28 rehearsal's answers were harvested into No. 1. Proof, the iPad page, got covers cut from each manuscript's title page, taps confined to circles and the screen's outer edges, a Home Screen app that fills the screen, and a server on the mini reachable from anywhere through a Cloudflare tunnel. make excerpt turns a stretch of rehearsal talk into a video with subtitles of who said what. A rehearsal on Nov 25 began the runs toward the concert. arg-search's agents worked down the parser's last errors — reviews missing a reviewer, cut-off openings, gaps in the scans — and manuscript-labeler took labels for seven more paired manuscripts. Quartet Log shows a cellist's parts in cello blue.",
       note: "Nov 27–28 I was visiting my parents in Albany.",
@@ -426,7 +426,7 @@ window.REVIEW_MONTHS["2026-11"] = {
         end: "2026-11-30"
       },
       status: "active",
-      intensity: 2,
+      intensity: 4,
       title: "gcal, on the last day.",
       summary: "gcal is a compact, read-only Google Calendar app: a week view split into morning, afternoon and evening, with events coloured by their Google Calendar labels. It was built and deployed on Nov 30, with a privacy policy published for Google's OAuth branding. Op. 48's replay learned to pick one rehearsal day out of a log still open.",
       note: "The rest of this week, Dec 1–6, is in December.",

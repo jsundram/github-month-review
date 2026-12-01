@@ -188,8 +188,10 @@ A source with no public URL (the private Op. 48 repo's screenshot) is committed 
 Weeks are Monday-based and clipped to the month. A week straddling a month boundary
 appears in both months, split, and each half should say so in its `note`.
 
-`intensity` is a hand-set 1–5 signal. `draft_month.py` guesses it from commit counts,
-which is a poor proxy — it is meant to be corrected during the interview.
+`intensity` is a 1–5 signal. `draft_month.py` sets it from the week's modelled hours per day
+in `data/buildlog.js` (under 1, 1–3, 3–5, 5–7, 7 or more: `INTENSITY_BANDS`), fixed so a 4
+means the same in every month. Without a build log for the month it falls back to commit
+counts, a poor proxy. Either way the owner can correct it in the interview.
 
 Known `themes` keys live in `THEME_NAMES` in `app.js`. An unknown key renders as its
 own raw text, so adding one is optional but preferred.

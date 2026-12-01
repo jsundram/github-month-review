@@ -645,3 +645,7 @@ Mon Nov 30  █ 7
   hours went from about 24 to about 25.
 - Week intensities 1, 3, 3, 5, 4, 2 were the draft's guesses. Asked to confirm them, I said I had no
   way to judge them and that they seemed reasonable, so they stand unchanged.
+- Then I asked for intensity to come from modelled hours. `draft_month.py` now sets it from each
+  week's modelled hours per day (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5). November's weeks ran 5.7,
+  6.5, 6.9, 7.8, 4.5 and 6.3 hours a day, so 1, 3, 3, 5, 4, 2 became 4, 4, 4, 5, 3, 4. Week 1 and week 6
+  are one day each, so their intensity reflects that one day.

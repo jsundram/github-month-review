@@ -428,3 +428,8 @@ the Sep 4 snapshot. Owner: the repo grew out of a Claude artifact drafted in Feb
 moved into its own repo for more control and so it could stand alone. Added to week 4;
 commit metric recounted 146 → 154 across 9 repos. Days with commits unchanged at 17
 (Aug 20 already had a quartet-log commit).
+
+## Corrections (2026-12-01): intensity from modelled hours
+
+- The week intensities were guesses from commit counts (1, 5, 1, 2, 5, 1). In December I asked for them to come
+  from modelled hours per day instead (under 1, 1–3, 3–5, 5–7, 7 or more → 1–5), so they are now 2, 3, 1, 2, 3, 3.

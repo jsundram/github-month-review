@@ -332,6 +332,8 @@ footer a { font-weight: 800; }
 .hours-section[hidden] { display: none; }
 .hours-stats { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: var(--muted); }
 .hours-stats b { color: var(--ink); font-size: 22px; letter-spacing: -.02em; margin-right: 3px; }
+.tool-split { margin: 12px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.tool-split b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .chart { margin-top: 22px; position: relative; min-height: 120px; }
 .chart-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 .chart-svg .grid { stroke: rgba(23, 25, 24, .1); stroke-width: 1; shape-rendering: crispEdges; }

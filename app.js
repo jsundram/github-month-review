@@ -48,6 +48,7 @@
     reposLink: $('#reposLink'),
     hours: $('#hours'),
     hoursStats: $('#hoursStats'),
+    hoursTools: $('#hoursTools'),
     hoursChart: $('#hoursChart'),
     hoursLegend: $('#hoursLegend'),
     hoursLink: $('#hoursLink')
@@ -239,10 +240,18 @@
 
     const active = days.filter(d => sumHours(d.h) >= 0.25).length;
     const away = unique(days.map(d => d.region));
+    const cost = {};
+    days.forEach(d => Object.entries(d.cost || {}).forEach(([k, v]) => { cost[k] = (cost[k] || 0) + v; }));
+    const api = sumHours(cost) - (cost.modal || 0);
     el.hoursStats.innerHTML = `
       <span><b>${esc(Charts.num(total, 0))}</b> hands-on hours</span>
       <span><b>${active}</b> of ${days.length} days with sessions</span>
+      ${api >= 0.5 ? `<span><b>${esc(Charts.money(api))}</b> API-equivalent cost</span>` : ''}
+      ${cost.modal ? `<span><b>${esc(Charts.money(cost.modal))}</b> Modal, billed</span>` : ''}
       ${away.length ? `<span>Away: <b>${esc(away.join(', '))}</b></span>` : ''}`;
+    const tools = Charts.toolLine(days);
+    el.hoursTools.hidden = !tools;
+    el.hoursTools.innerHTML = tools ? `Hours by tool: ${tools}` : '';
     el.hoursLink.href = logLink({ m: month.id });
   }
 

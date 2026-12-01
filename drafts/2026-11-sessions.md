@@ -10,6 +10,8 @@ Hands-on hours are a model — a 15-minute window after each prompt, overlaps sp
 
 191.6 hands-on hours · 2099 sessions · 2101 commits on GitHub
 
+By tool: Claude Code 135.7 · Codex 37.1 · ChatGPT 17.8 · claude.ai 0.9
+
 | project | hours | sessions | commits |
 | --- | ---: | ---: | ---: |
 | arg-search | 48.7 | 1964 | 1792 |

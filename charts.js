@@ -360,5 +360,20 @@
     bindHover(el, tips);
   }
 
-  window.ReviewCharts = { SERIES, OTHER, INK, GOLD, DEPTH, EMPTY, stacked, calendar, legend, seriesFor, projectColors, breakdown, scale, esc, num };
+  // Hands-on hours by tool, from each day's `a`: the same union as `h`, split by the app each
+  // prompt came from, so the tools add up to the hours.
+  const TOOLS = { claude: 'Claude Code', codex: 'Codex', chatgpt: 'ChatGPT', 'claude.ai': 'claude.ai' };
+  function toolHours(days) {
+    const out = {};
+    days.forEach(d => Object.entries(d.a || {}).forEach(([k, v]) => { out[k] = (out[k] || 0) + v; }));
+    return Object.entries(out).filter(([, h]) => h >= 0.05).sort((x, y) => y[1] - x[1])
+      .map(([id, h]) => ({ id, name: TOOLS[id] || id, h }));
+  }
+  // "Claude Code 136 · Codex 37 · ChatGPT 18 · claude.ai 0.9", or '' when the log predates the split.
+  const toolLine = days => toolHours(days)
+    .map(t => `${esc(t.name)} <b>${esc(num(t.h, t.h < 10 ? 1 : 0))}</b>`).join(' · ');
+  const money = v => (v > 0 && v < 1 ? '<$1' : `$${Math.round(v).toLocaleString('en-US')}`);
+
+  window.ReviewCharts = { SERIES, OTHER, INK, GOLD, DEPTH, EMPTY, stacked, calendar, legend, seriesFor, projectColors, breakdown, scale, esc, num,
+    toolHours, toolLine, money };
 })();

@@ -170,6 +170,9 @@ async function main() {
   check('one hit target per day of August', count(el('hoursChart').innerHTML, /class="hit"/g) === 31);
   check('legend names projects and Other', /legend-item/.test(el('hoursLegend').innerHTML));
   check('hours stats rendered', /hands-on hours/.test(el('hoursStats').innerHTML));
+  check('hours stats carry API-equivalent cost', /API-equivalent cost/.test(el('hoursStats').innerHTML));
+  check('hours by tool shown', el('hoursTools').hidden === false && /Hours by tool: Claude Code <b>/.test(el('hoursTools').innerHTML),
+    el('hoursTools').innerHTML);
   check('every week carries an hours line', count(weeks.innerHTML, /class="week-hours"/g) === 6);
   check('week hours link into the build log', /href="buildlog\.html#p=[^"&]+&amp;m=2026-08"/.test(weeks.innerHTML));
   check('project cards link the repository and the build log', /<nav class="project-links"[^>]*><a href="https:\/\/github\.com\/[^"]+"[^>]*>Repository ↗<\/a><span aria-hidden="true">\|<\/span><a href="buildlog\.html#p=[^"&]+&amp;m=2026-08">Build log<\/a>/.test(weeks.innerHTML));
@@ -274,6 +277,14 @@ async function main() {
   check('away key in the legend', /away-key/.test(el('hoursLegend').innerHTML));
   check('a week names where it was spent', /class="away">[^<]*Austria/.test(weeks.innerHTML));
 
+  console.log('\n== a build log without the tool split ==');
+  const byTool = sandbox.window.REVIEW_BUILDLOG.days.map(d => d.a);
+  sandbox.window.REVIEW_BUILDLOG.days.forEach(d => { delete d.a; });
+  await navigate('#2026-08');
+  check('hours by tool hidden', el('hoursTools').hidden === true && el('hoursTools').innerHTML === '');
+  check('hours stats still rendered', /hands-on hours/.test(el('hoursStats').innerHTML));
+  sandbox.window.REVIEW_BUILDLOG.days.forEach((d, i) => { if (byTool[i]) d.a = byTool[i]; });
+
   console.log('\n== no build log ==');
   const log = sandbox.window.REVIEW_BUILDLOG;
   delete sandbox.window.REVIEW_BUILDLOG;
@@ -293,6 +304,7 @@ async function main() {
   const stats = el('logStats').innerHTML;
   check('title says all projects', el('logTitle').textContent === 'All projects', el('logTitle').textContent);
   check('stats include hours, commits, and cost', /hands-on hours/.test(stats) && />commits</.test(stats) && /API-equivalent cost/.test(stats));
+  check('hours by tool under the stats', el('logTools').hidden === false && /Claude Code <b>/.test(el('logTools').innerHTML));
   check('weekly bars across the range', count(el('logHours').innerHTML, /class="hit"/g) > 15);
   check('a legend for the stack', count(el('logHoursLegend').innerHTML, /legend-item/g) >= 2);
   check('time of day has 48 slots', count(el('logClock').innerHTML, /class="hit"/g) === 48);
@@ -322,6 +334,7 @@ async function main() {
   console.log('\n== build log: one project, one month ==');
   await logPage('#p=AKM&m=2026-07');
   check('title is the project', el('logTitle').textContent === 'AKM', el('logTitle').textContent);
+  check('no tool split for one project', el('logTools').hidden === true);
   check('July has a bar per day', count(el('logHours').innerHTML, /class="hit"/g) === 31);
   check('commit ticks on the bars', /commit-tick/.test(el('logHours').innerHTML));
   check('a single series needs no legend', !/legend-item"/.test(el('logHoursLegend').innerHTML.replace(/away-key/g, '')));

@@ -18,7 +18,7 @@
     hoursLegend: $('#logHoursLegend'), hoursTable: $('#logHoursTable'),
     cal: $('#logCalendar'), calMode: $('#calendarMode'), calNote: $('#calendarNote'), calLegend: $('#logCalendarLegend'),
     clock: $('#logClock'), clockLegend: $('#logClockLegend'), ship: $('#shipLog'), sessions: $('#sessionTable'),
-    chats: $('#chatsThrough'), monthLink: $('#monthLink'), footer: $('#footerLine')
+    tools: $('#logTools'), chats: $('#chatsThrough'), monthLink: $('#monthLink'), footer: $('#footerLine')
   };
 
   if (!B || !B.days) {
@@ -42,7 +42,7 @@
   const fmtDay = iso => date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...UTC });
   const fmtLong = iso => date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...UTC });
   const monthName = id => date(`${id}-01`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', ...UTC });
-  const money = v => (v > 0 && v < 1 ? '<$1' : `$${Math.round(v).toLocaleString('en-US')}`);
+  const money = Charts.money;
   const sum = obj => Object.values(obj || {}).reduce((a, b) => a + b, 0);
 
   /* ------------------------------------------------------------- filters */
@@ -195,6 +195,10 @@
     ];
     if (!state.p && cost.modal) stats.push({ value: money(cost.modal), label: 'Modal, billed' });
     el.stats.style.setProperty('--metric-count', String(stats.length));
+    // By tool only for everything: the log keeps the split per day, not per project.
+    const tools = state.p ? '' : Charts.toolLine(days);
+    el.tools.hidden = !tools;
+    el.tools.innerHTML = tools ? `Hands-on hours by tool: ${tools}` : '';
     el.stats.innerHTML = stats.map(s => `<div class="metric"><strong class="metric-value">${esc(s.value)}</strong>
       <span class="metric-label">${esc(s.label)}</span>${s.note ? `<small class="metric-note">${esc(s.note)}</small>` : ''}</div>`).join('');
 

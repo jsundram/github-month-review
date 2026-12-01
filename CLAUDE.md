@@ -94,7 +94,9 @@ snapshot.
 
 - **Hands-on hours** are ai-log's model: the 15 minutes after each prompt, unioned. Where
   windows from two projects overlap, the time is split evenly, so a day's projects sum to
-  the day. Say "modelled" wherever a number from it appears.
+  the day. Say "modelled" wherever a number from it appears. Each day's `a` splits the same
+  union by tool (Claude Code, Codex, ChatGPT, claude.ai), so the tools add up to the hours too;
+  the month page and the unfiltered build log show it under their stats.
 - **Local time** comes from Swarm: an instant takes the UTC offset of the latest check-in
   before it (New York before the first). Commits and prompts are bucketed into local days,
   and `draft_month.py` does the same. The snapshot window itself is still UTC, so a commit

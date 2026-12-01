@@ -27,6 +27,9 @@ names the hidden ones). Session titles and prompt text never leave private/.
 Where windows from two projects overlap, the overlap is split evenly between them, so a
 day's projects add up to that day's hands-on total.
 
+**By tool**, the same union is split again by the app each prompt came from, so a day's
+tools also add up to its total.
+
 **Cost** is API-equivalent: session tokens priced at list rates (scripts/prices.json).
 Modal is the real bill. Neither is what a subscription costs.
 """
@@ -49,6 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CODE = Path.home() / "Dropbox" / "Code"
 WINDOW = 15 * 60
 OTHER = "Other"
+APP_NAMES = {"claude": "Claude Code", "codex": "Codex", "chatgpt": "ChatGPT", "claude.ai": "claude.ai"}
 DECISIONS = ROOT / "private" / "projects.json"
 
 
@@ -362,6 +366,8 @@ def main() -> int:
     prompts = [(parse_ts(p["time"]), project_info(p.get("project"), p.get("session"))["label"])
                for p in raw_prompts]
     by_day, slots = split_hours(prompts, clock)
+    # The same union split by tool (Claude Code, Codex, ChatGPT, claude.ai), so a day's tools sum to its hours.
+    by_day_app, _ = split_hours([(parse_ts(p["time"]), p.get("app") or "?") for p in raw_prompts], clock)
     prompt_days: dict[str, Counter] = defaultdict(Counter)
     for t, label in prompts:
         prompt_days[clock.local(t).date().isoformat()][label] += 1
@@ -474,6 +480,10 @@ def main() -> int:
         if modal_days.get(iso):
             cost["modal"] = round(modal_days[iso], 2)
         entry = {"d": iso, "tz": clock.offset(noon), "h": hours}
+        apps = {a: round(s / 3600, 2) for a, s in sorted(by_day_app.get(iso, {}).items(), key=lambda kv: -kv[1])
+                if s >= 18}
+        if apps:
+            entry["a"] = apps
         if places.get(iso):
             entry["place"], entry["region"] = places[iso]
         if cost:
@@ -594,8 +604,10 @@ def write_notes(month, days, session_rows, commits, projects, decisions, coverag
         for d in in_month:
             hours.update(d["h"])
         cost = Counter()
+        apps = Counter()
         for d in in_month:
             cost.update(d.get("cost", {}))
+            apps.update(d.get("a", {}))
         lines = [
             f"# AI sessions — {month}",
             "",
@@ -615,6 +627,8 @@ def write_notes(month, days, session_rows, commits, projects, decisions, coverag
             "",
             f"{sum(hours.values()):.1f} hands-on hours · {len(month_sessions)} sessions · "
             f"{len(month_commits)} commits on GitHub",
+            "",
+            "By tool: " + (" · ".join(f"{APP_NAMES.get(a, a)} {h:.1f}" for a, h in apps.most_common()) or "none"),
             "",
             "| project | hours | sessions | commits |",
             "| --- | ---: | ---: | ---: |",

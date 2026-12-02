@@ -285,6 +285,23 @@ async function main() {
   check('hours stats still rendered', /hands-on hours/.test(el('hoursStats').innerHTML));
   sandbox.window.REVIEW_BUILDLOG.days.forEach((d, i) => { if (byTool[i]) d.a = byTool[i]; });
 
+  console.log('\n== usage limits ==');
+  const logDays = sandbox.window.REVIEW_BUILDLOG.days;
+  const savedLim = logDays.map(d => d.lim);
+  logDays.forEach(d => { delete d.lim; });
+  await navigate('#2026-07');
+  await navigate('#2026-08');
+  check('no readings, no limits line', el('hoursLimits').hidden === true && !/week-limits/.test(weeks.innerHTML));
+  logDays.find(d => d.d === '2026-08-05').lim = { claude: { wk: 100, h5: 2 }, codex: { wk: 40 } };
+  logDays.find(d => d.d === '2026-08-06').lim = { codex: { wk: 55 } };
+  await navigate('#2026-07');
+  await navigate('#2026-08');
+  const limLine = el('hoursLimits').innerHTML;
+  check('month line gives each weekly peak', /Claude <b>100%<\/b>, ran out Aug 5/.test(limLine) && /Codex <b>55%<\/b>/.test(limLine), limLine);
+  check('5-hour hits counted', /Claude's 5-hour limit hit 2 times/.test(limLine), limLine);
+  check('only the week with readings gets a limits line', count(weeks.innerHTML, /week-limits/g) === 1);
+  logDays.forEach((d, i) => { if (savedLim[i]) d.lim = savedLim[i]; else delete d.lim; });
+
   console.log('\n== no build log ==');
   const log = sandbox.window.REVIEW_BUILDLOG;
   delete sandbox.window.REVIEW_BUILDLOG;

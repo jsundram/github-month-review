@@ -49,6 +49,7 @@
     hours: $('#hours'),
     hoursStats: $('#hoursStats'),
     hoursTools: $('#hoursTools'),
+    hoursLimits: $('#hoursLimits'),
     hoursChart: $('#hoursChart'),
     hoursLegend: $('#hoursLegend'),
     hoursLink: $('#hoursLink')
@@ -197,8 +198,9 @@
     const { colorOf } = monthSeries(monthId);
     const named = shown.map(([p, h]) =>
       `${swatch(colorOf(p))}<a href="${esc(logLink({ p, m: monthId }))}">${esc(p)}</a> ${esc(Charts.num(h))}`).join(' · ');
+    const lim = Charts.limitLine(days);
     return `<p class="week-hours"><b>${esc(Charts.num(total))} hands-on hours</b>${named ? ` · ${named}` : ''}${
-      rest > 0 ? ` · ${rest} more` : ''}${where}</p>`;
+      rest > 0 ? ` · ${rest} more` : ''}${where}</p>${lim ? `<p class="week-hours week-limits">${lim}</p>` : ''}`;
   }
 
   const DAY = { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' };
@@ -249,6 +251,9 @@
     const tools = Charts.toolLine(days);
     el.hoursTools.hidden = !tools;
     el.hoursTools.innerHTML = tools ? `Hours by tool: ${tools}` : '';
+    const lim = Charts.limitLine(days);
+    el.hoursLimits.hidden = !lim;
+    el.hoursLimits.innerHTML = lim;
     el.hoursLink.href = logLink({ m: month.id });
   }
 

@@ -420,6 +420,22 @@ def main() -> int:
         if info["label"] != OTHER:
             sessions_out.append(row)
 
+    # Subscription limits, per local day and tool: the highest share of the weekly limit seen
+    # ("wk", 100 when it ran out) and how often the 5-hour limit refused a request ("h5").
+    # A day with no reading has no entry: unknown, not zero.
+    limit_days: dict[str, dict[str, dict]] = defaultdict(dict)
+    limits_path = ai_log / "limits.jsonl"
+    for r in read_jsonl(limits_path) if limits_path.exists() else []:
+        t = parse_ts(r["time"])
+        if t < start_epoch or r.get("app") not in ("claude", "codex"):
+            continue
+        day = clock.local(t).date().isoformat()
+        d = limit_days[day].setdefault(r["app"], {})
+        if r.get("window") == "seven_day":
+            d["wk"] = max(d.get("wk", 0), min(100, round(r.get("used") or 0)))
+        elif r.get("window") == "five_hour" and r.get("hit"):
+            d["h5"] = d.get("h5", 0) + 1
+
     modal_days: dict[str, float] = defaultdict(float)
     for path in (ROOT / "private" / "modal").glob("*.json"):
         for r in json.loads(path.read_text(encoding="utf-8"))["rows"]:
@@ -489,6 +505,8 @@ def main() -> int:
             entry["cost"] = cost
         if prompt_days.get(iso):
             entry["prompts"] = sum(prompt_days[iso].values())
+        if limit_days.get(iso):
+            entry["lim"] = limit_days[iso]
         days_out.append(entry)
         day += timedelta(days=1)
 

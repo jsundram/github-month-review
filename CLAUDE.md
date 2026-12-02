@@ -97,6 +97,11 @@ snapshot.
   the day. Say "modelled" wherever a number from it appears. Each day's `a` splits the same
   union by tool (Claude Code, Codex, ChatGPT, claude.ai), so the tools add up to the hours too;
   the month page and the unfiltered build log show it under their stats.
+- **Usage limits** come from ai-log's `limits.jsonl`. Each day's `lim` holds, per subscription
+  (`claude`, `codex`), the highest share of the weekly limit seen (`wk`, 100 when it ran out)
+  and the 5-hour limit's refusals (`h5`). The month page shows each week's peak and the month's.
+  A day without a reading is unknown, never zero: Claude's readings start 2026-12-01, and
+  before that only the days it ran out are known. No dollars: the subscriptions are flat.
 - **Local time** comes from Swarm: an instant takes the UTC offset of the latest check-in
   before it (New York before the first). Commits and prompts are bucketed into local days,
   and `draft_month.py` does the same. The snapshot window itself is still UTC, so a commit

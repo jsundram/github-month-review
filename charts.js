@@ -374,6 +374,32 @@
     .map(t => `${esc(t.name)} <b>${esc(num(t.h, t.h < 10 ? 1 : 0))}</b>`).join(' · ');
   const money = v => (v > 0 && v < 1 ? '<$1' : `$${Math.round(v).toLocaleString('en-US')}`);
 
+  // The subscriptions' usage limits over some days, from each day's `lim`: the highest share of
+  // the weekly limit seen, the days it ran out, and how often the 5-hour limit refused a request.
+  // A tool with no reading in those days is left out: unknown, not zero.
+  const LIMIT_NAMES = { claude: 'Claude', codex: 'Codex' };
+  function limits(days) {
+    const out = {};
+    days.forEach(d => Object.entries(d.lim || {}).forEach(([app, l]) => {
+      const o = out[app] || (out[app] = { wk: null, out: [], h5: 0 });
+      if (l.wk != null) {
+        o.wk = Math.max(o.wk || 0, l.wk);
+        if (l.wk >= 100) o.out.push(d.d);
+      }
+      o.h5 += l.h5 || 0;
+    }));
+    return Object.keys(LIMIT_NAMES).filter(app => out[app]).map(app => ({ app, name: LIMIT_NAMES[app], ...out[app] }));
+  }
+  const fmtDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  // "Weekly limit: Claude <b>100%</b>, ran out Nov 27 · Codex <b>14%</b> · Claude's 5-hour limit hit 3 times", or ''.
+  function limitLine(days) {
+    const ls = limits(days);
+    const weekly = ls.filter(l => l.wk != null).map(l => `${esc(l.name)} <b>${l.wk}%</b>${
+      l.out.length ? `, ran out ${esc(l.out.map(fmtDate).join(', '))}` : ''}`);
+    const five = ls.filter(l => l.h5).map(l => `${esc(l.name)}'s 5-hour limit hit ${l.h5} time${l.h5 === 1 ? '' : 's'}`);
+    return [weekly.length ? `Weekly limit at its highest: ${weekly.join(' · ')}` : '', ...five].filter(Boolean).join(' · ');
+  }
+
   window.ReviewCharts = { SERIES, OTHER, INK, GOLD, DEPTH, EMPTY, stacked, calendar, legend, seriesFor, projectColors, breakdown, scale, esc, num,
-    toolHours, toolLine, money };
+    toolHours, toolLine, money, limits, limitLine };
 })();

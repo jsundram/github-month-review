@@ -365,6 +365,7 @@ footer a { font-weight: 800; }
 
 .week-hours { margin: 16px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
 .week-hours b { color: var(--ink); }
+.week-hours.week-limits { margin-top: 4px; }
 .week-hours a { color: inherit; text-decoration-color: rgba(23, 25, 24, .3); text-underline-offset: 3px; }
 .week-hours a:hover { color: var(--ink); }
 .week-hours .swatch { margin-right: 5px; }

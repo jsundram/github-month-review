@@ -226,7 +226,7 @@ Sun Nov 29  ███████████ 4.3h
 Sessions of 30+ minutes with no commit — finished elsewhere, abandoned, or just talk?
 
 - `2026-11-23 15:03` manuscript-labeler, 99 min, 9 prompts
-- `2026-11-24 17:21` New Mac and storage, 214 min, 40 prompts
+- `2026-11-24 17:21` New Mac and storage, 245 min, 43 prompts
 - `2026-11-27 10:59` arg-search, 81 min, 12 prompts
 - `2026-11-28 23:41` quartet-chooser, 30 min, 5 prompts
 - `2026-11-29 01:33` quartet-log, 42 min, 13 prompts

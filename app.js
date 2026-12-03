@@ -400,15 +400,18 @@
   function observeWeeks(weeks) {
     weekObserver?.disconnect();
     if (!weeks.length) return;
+    // Track which weeks are in the band, and highlight the first of them. A callback only carries
+    // the entries that changed, so comparing those alone let a short week, crossing a threshold on
+    // its way out, take the highlight back from a tall week that had already entered.
+    const inBand = new Set();
     weekObserver = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
+      entries.forEach(entry => inBand[entry.isIntersecting ? 'add' : 'delete'](entry.target.id));
+      const first = weeks.find(week => inBand.has(week.domId));
+      if (!first) return;
       el.weekNav.querySelectorAll('.week-nav-button').forEach(button => {
-        button.classList.toggle('active', button.dataset.target === visible.target.id);
+        button.classList.toggle('active', button.dataset.target === first.domId);
       });
-    }, { rootMargin: '-22% 0px -60% 0px', threshold: [0, 0.2, 0.5] });
+    }, { rootMargin: '-22% 0px -60% 0px', threshold: 0 });
     weeks.forEach(week => {
       const node = document.getElementById(week.domId);
       if (node) weekObserver.observe(node);
